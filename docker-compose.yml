@@ -1,0 +1,30 @@
+version: "3.8"
+services:
+  coqui-tts-api:
+    build:
+      context: .
+      args:
+        # Cambia el modelo si quieres otro en build-time
+        COQUI_TTS_MODEL: "tts_models/es/css10/vits"
+    image: coqui-tts-api:latest
+    container_name: coqui-tts-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Cambia el modelo si quieres sobreescribir en runtime:
+      COQUI_TTS_MODEL: "tts_models/es/css10/vits"
+      UVICORN_HOST: "0.0.0.0"
+      UVICORN_PORT: "8000"
+      UVICORN_WORKERS: "1"
+    # Persistimos la cache de modelos de Coqui para evitar re-descargas
+    volumes:
+      - coqui_models:/root/.local/share/tts
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  coqui_models:
