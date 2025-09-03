@@ -1,0 +1,12 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+
+# Torch CPU (PyPI oficial suele resolver el wheel correcto)
+torch==2.4.0
+torchaudio==2.4.0
+
+# Coqui TTS
+TTS==0.22.0
+
+# Utilidades
+pydantic==2.9.2
